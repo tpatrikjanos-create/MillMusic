@@ -7,6 +7,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.app.NotificationManager
+import android.media.AudioDeviceCallback
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
@@ -124,6 +128,8 @@ class MainActivity : Activity() {
 
         ui.loadUrl("https://${LocalServer.HOST}/index.html")
         handleIntent(intent)
+        watchAudioDevices()
+        Alarms.schedule(this)
 
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -273,12 +279,49 @@ class MainActivity : Activity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        try { (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).cancel(43) } catch (_: Exception) {}
+    }
+
+    /** Fülhallgató / Bluetooth (pl. autós FM-transzmitter) csatlakozás → folytatás, leválás → szünet */
+    private var devReady = false
+
+    private fun isPersonal(d: AudioDeviceInfo): Boolean {
+        if (!d.isSink) return false
+        val t = d.type
+        return t == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || t == AudioDeviceInfo.TYPE_WIRED_HEADSET ||
+            t == AudioDeviceInfo.TYPE_WIRED_HEADPHONES || t == AudioDeviceInfo.TYPE_USB_HEADSET ||
+            t == 26 /* TYPE_BLE_HEADSET */ || t == 27 /* TYPE_BLE_SPEAKER */
+    }
+
+    private fun watchAudioDevices() {
+        val am = getSystemService(AUDIO_SERVICE) as AudioManager
+        am.registerAudioDeviceCallback(object : AudioDeviceCallback() {
+            override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>?) {
+                if (!devReady) return
+                val d = addedDevices?.firstOrNull { isPersonal(it) } ?: return
+                js("window.MM&&MM.onAudioDevice('in',${q(d.productName?.toString() ?: "")})")
+            }
+
+            override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>?) {
+                if (removedDevices?.any { isPersonal(it) } == true) js("window.MM&&MM.onAudioDevice('out','')")
+            }
+        }, main)
+        main.postDelayed({ devReady = true }, 3000)
+    }
+
     override fun onDestroy() {
         if (Bus.activity === this) Bus.activity = null
         super.onDestroy()
     }
 
     private fun handleIntent(i: Intent?) {
+        if (Build.VERSION.SDK_INT >= 27) {
+            val alarm = i?.getBooleanExtra("from_alarm", false) == true
+            setShowWhenLocked(alarm)
+            setTurnScreenOn(alarm)
+        }
         if (i?.action == Intent.ACTION_SEND) {
             val t = i.getStringExtra(Intent.EXTRA_TEXT) ?: return
             if (uiReady) deliverShare(t) else pendingShare = t
@@ -415,7 +458,7 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun ytCmd(cmd: String, arg: Double) {
-            if (cmd !in setOf("play", "pause", "seek")) return
+            if (cmd !in setOf("play", "pause", "seek", "vol")) return
             main.post { yt.evaluateJavascript("window.__mmCmd&&__mmCmd('$cmd',$arg)", null) }
         }
 
@@ -544,10 +587,21 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface
+        fun setPref(key: String, value: String) {
+            Alarms.prefs(applicationContext).edit().putString(key, value).apply()
+            main.post { PlaybackService.inst?.let { it.updateShake(it.isPlaying()) } }
+        }
+
+        @JavascriptInterface
+        fun setAlarm(on: Boolean, h: Int, m: Int, wd: Boolean, list: String) {
+            Alarms.save(applicationContext, on, h, m, wd, list)
+        }
+
+        @JavascriptInterface
         fun toast(msg: String) = toastMsg(msg)
 
         @JavascriptInterface
-        fun version(): String = "0.2"
+        fun version(): String = "0.3"
     }
 
     // ---------- YouTube oldal → natív → felület ----------

@@ -11,8 +11,8 @@ android {
         applicationId = "hu.mill.music"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
     }
 
     // Saját, fix kulcs: így minden új APK felülírja az előzőt (adatvesztés nélkül).

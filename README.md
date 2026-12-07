@@ -12,6 +12,27 @@ Saját használatú Android zenelejátszó (Samsung S24-re hangolva).
 - **Megosztás**: YouTube app → Megosztás → MillMusic
 - Értesítés + lezárt képernyős vezérlő, fülhallgató/Bluetooth gombok
 
+## 2. szakasz (0.3)
+- **Last.fm** (ingyenes API-kulcs): előadó-műfaj és hasonló előadók → jobb ajánlás, YouTube-ajánlás hasonló előadóból
+- **Napszak és időjárás** (Open-Meteo, a beállított városra) szerinti hangulat-javaslat a Listák tetején és az ajánlásban
+- **Statisztika** (📊): havi hallgatási idő, top számok és előadók
+- **Automatikus listák**: Rég hallott kedvencek, Legtöbbet hallgatott, Legújabbak
+- **Kihagyás-tanulás**: amit 30 mp-en belül átugrasz, azt ritkábban ajánlja
+- **Elalvási időzítő** halkítással, **átúsztatás** mp3-ak között, **hangerő-kiegyenlítés** + számonkénti hangerő
+- **Ébresztő**: választott lista, 1 perc alatt felerősödve, hétköznap opció
+- **Folytatás** fülhallgató / Bluetooth csatlakozáskor, szünet leváláskor
+- **Widget**, **rázásra következő**, **❤️ gyors kedvenc** (értesítésből, autóból is)
+- **Dalszöveg** (lrclib.net, szinkronizált, ha van)
+- **Firebase mentés** (Realtime Database REST, naponta automatikusan)
+- **Ismétlődések** keresése és összevonása
+
+## MillCar / más appok számára
+A MillMusic szabványos Android lejátszóként látszik: `MediaSession` + `MediaBrowserService` (`hu.mill.music/.PlaybackService`).
+- Vezérlés: play / pause / next / prev / seek, egyedi művelet: `fav` (❤️ gyors kedvenc)
+- `playFromSearch("Karácsony lista")`, `playFromMediaId(...)`: `ls|<listaId>` (kevert lista), `lp|<listaId>|<számId>`, `t|<számId>`
+- Böngészési fa: `root` → `now`, `lists`, `radio`, `rec`; `now` alatt `recent`; `list:<id>`
+- Metaadatok borítóval (`content://hu.mill.music.art/...`)
+
 ## Android Auto
 - Lejátszókártya a navigáció mellett (borítóval), teljes képernyős lejátszó, kormánygombok
 - Menü fülek: **Most** (aktuális évszakos lista + legutóbb hallgatott), **Playlistek**, **Rádiók**, **Ajánlott**

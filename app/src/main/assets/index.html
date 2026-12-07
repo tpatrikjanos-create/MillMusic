@@ -10,7 +10,7 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Roboto,sans-serif;font-size:15px}
 body{display:flex;flex-direction:column;overflow:hidden}
 button{font-family:inherit;cursor:pointer}
-header{display:flex;align-items:center;padding:12px 16px 8px;gap:10px;flex:none}
+header{display:flex;align-items:center;padding:12px 12px 8px 16px;gap:4px;flex:none}
 header h1{font-size:21px;margin:0;flex:1;font-weight:800;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ib{background:none;border:0;color:var(--tx);font-size:21px;padding:6px 8px;border-radius:10px;line-height:1}
 .ib svg{width:24px;height:24px;fill:currentColor;display:block}
@@ -24,6 +24,7 @@ nav button.on{color:var(--ac2)}nav button.on b{filter:none;opacity:1}
 .btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
 .btn.sec{background:var(--card2);color:var(--tx)}
 .btn.sm{padding:7px 11px;font-size:13px}
+.btn.on{background:var(--ac);color:#fff}
 .row{display:flex;align-items:center;gap:11px;padding:9px 8px 9px 10px;border-radius:14px;background:var(--card);margin-bottom:6px}
 .row.cur{outline:1.5px solid var(--ac)}
 .tt{flex:1;min-width:0}
@@ -36,21 +37,25 @@ nav button.on{color:var(--ac2)}nav button.on b{filter:none;opacity:1}
 .pl .e{font-size:26px}.pl .n{font-weight:700;margin-top:6px}.pl .c{color:var(--mut);font-size:12px;margin-top:2px}
 h3{margin:20px 2px 9px;font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
 h2{margin:6px 0 12px;font-size:20px}
-input,textarea{width:100%;background:var(--card2);border:1px solid #34344a;color:var(--tx);border-radius:12px;padding:11px 12px;font-size:15px;outline:none;font-family:inherit}
-input:focus,textarea:focus{border-color:var(--ac)}
+input,textarea,select{width:100%;background:var(--card2);border:1px solid #34344a;color:var(--tx);border-radius:12px;padding:11px 12px;font-size:15px;outline:none;font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--ac)}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--ac);margin:0}
 label{display:block;color:var(--mut);font-size:12.5px;margin:12px 2px 5px}
+.sw{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.sw span{flex:1}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{background:var(--card2);border:0;color:var(--tx);border-radius:20px;padding:7px 13px;white-space:nowrap;font-size:13px}
 .chip.on{background:var(--ac);color:#fff}
 .np{display:flex;flex-direction:column;align-items:center;padding-top:8px}
-.art{width:min(68vw,290px);aspect-ratio:1;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:90px;background:linear-gradient(135deg,#2e1065,#7c3aed 60%,#c084fc);background-size:cover;background-position:center;box-shadow:0 18px 50px #7c3aed33}
+.art{width:min(66vw,280px);aspect-ratio:1;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:90px;background:linear-gradient(135deg,#2e1065,#7c3aed 60%,#c084fc);background-size:cover;background-position:center;box-shadow:0 18px 50px #7c3aed33}
 .np .ti{font-size:21px;font-weight:700;text-align:center;margin-top:18px;line-height:1.25}
 .np .ar{color:var(--mut);margin-top:5px;text-align:center}
 .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 .tag{background:var(--card2);border-radius:8px;padding:3px 8px;font-size:12px;color:var(--mut)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;padding:0;border:0;border-radius:4px;background:#34344a;margin:20px 0 6px;accent-color:var(--ac)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ac2)}
+input[type=range].set{margin:14px 0 6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ac2)}
 .tm{display:flex;justify-content:space-between;width:100%;color:var(--mut);font-size:12px}
 .ctl{display:flex;align-items:center;gap:30px;margin:12px 0 6px}
 .ctl button{background:none;border:0;color:var(--tx);padding:6px}
@@ -59,7 +64,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 .ctl .pp svg{width:38px;height:38px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 #bd{position:fixed;inset:0;background:#000a;display:none;z-index:19}#bd.on{display:block}
-.sheet{position:fixed;left:0;right:0;bottom:0;background:#1c1c27;border-radius:22px 22px 0 0;padding:14px 16px 22px;max-height:82vh;overflow:auto;transform:translateY(105%);transition:transform .2s;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#1c1c27;border-radius:22px 22px 0 0;padding:14px 16px 22px;max-height:84vh;overflow:auto;transform:translateY(105%);transition:transform .2s;z-index:20}
 .sheet.on{transform:none}
 .sheet .hd{font-weight:700;font-size:17px;margin:2px 4px 8px}
 .mi{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:13px 6px;font-size:16px;border-bottom:1px solid var(--line)}
@@ -71,6 +76,7 @@ body.vid header{display:none}
 body.vid .vspace{display:block}
 body.vid .art{display:none}
 .banner{background:linear-gradient(135deg,#4c1d95,#7c3aed);border-radius:18px;padding:16px;display:flex;align-items:center;gap:12px;margin-top:4px}
+.banner.b2{background:linear-gradient(135deg,#1e3a5f,#3b6fb6)}
 .banner .e{font-size:36px}
 .warn{background:#33260f;border:1px solid #6b4f17;border-radius:14px;padding:12px;margin-top:6px;font-size:13.5px;line-height:1.4}
 .muted{color:var(--mut);font-size:13px;line-height:1.45}
@@ -79,10 +85,21 @@ body.vid .art{display:none}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}
 .back{display:flex;align-items:center;gap:6px;margin:4px 0 6px}
 .dots{background:none;border:0;color:var(--mut);font-size:22px;padding:4px 8px;line-height:1}
+.ly{padding:6px 2px;color:var(--mut);font-size:17px;line-height:1.35;transition:color .2s}
+.ly.on{color:#fff;font-weight:700}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat div{background:var(--card);border-radius:14px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{color:var(--mut);font-size:11.5px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding:8px 4px 0}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut)}
+.bars i{display:block;width:100%;background:linear-gradient(180deg,var(--ac2),var(--ac));border-radius:6px 6px 2px 2px;min-height:2px;margin-bottom:4px}
+.rk{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line)}
+.rk em{font-style:normal;color:var(--mut);width:20px;text-align:right}
 </style>
 </head>
 <body>
-<header><h1>MillMusic</h1><button class="ib" onclick="openSettings()">⚙️</button></header>
+<header><h1>MillMusic</h1><button class="ib" onclick="openStats()">📊</button><button class="ib" onclick="openSettings()">⚙️</button></header>
 <main id="main"></main>
 <div id="mini" onclick="go('most')">
   <div class="thumb" id="miniArt">🎵</div>
@@ -104,10 +121,12 @@ const A = window.Android || new Proxy({}, {get: (_, k) => (...a) => { console.lo
 const $ = s => document.querySelector(s);
 const enc = encodeURIComponent;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D = 864e5;
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function uid(){return Math.random().toString(36).slice(2,9)}
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function hm(sec){sec=Math.round(sec||0);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h?h+' ó '+m+' p':m+' p'}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2300)}
 const I={
   play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
@@ -120,42 +139,89 @@ const I={
 const DEF=[
  ['tel','Téli','❄️','season'],['tavasz','Tavaszi','🌸','season'],['nyar','Nyári','☀️','season'],['osz','Őszi','🍂','season'],
  ['kar','Karácsony','🎄','season'],['hall','Halloween','🎃','season'],
- ['mel','Melankolikus','🌧️','mood'],['erz','Érzelmes','💜','mood'],['szom','Szomorú','😢','mood'],['bold','Boldog','😄','mood']
+ ['mel','Melankolikus','🌧️','mood'],['erz','Érzelmes','💜','mood'],['szom','Szomorú','😢','mood'],['bold','Boldog','😄','mood'],
+ ['kedv','Kedvencek','❤️','fav']
 ];
+const AUTO=[['auto_old','Rég hallott kedvencek','🕰️'],['auto_top','Legtöbbet hallgatott','🔥'],['auto_new','Legújabbak','🆕']];
 const SRC={yt:['YouTube','▶️'],local:['Helyi','📱'],url:['Felhő','☁️'],radio:['Rádió','📻']};
+const SET_DEF={ytKey:'',lfKey:'',city:'Budapest',cf:0,norm:true,btResume:true,shake:false,quickList:'kedv',fbUrl:'',fbSecret:'',
+  alarm:{on:false,h:7,m:0,wd:true,list:'bold'}};
 let db;
 function load(){
   try{db=JSON.parse(localStorage.getItem('mm_db'))}catch(e){db=null}
   if(!db||!db.tracks)db={tracks:{},lists:[],hist:[],set:{}};
-  db.lists=db.lists||[];db.hist=db.hist||[];db.set=db.set||{};
+  db.lists=db.lists||[];db.hist=db.hist||[];db.set=db.set||{};db.log=db.log||[];db.artists=db.artists||{};
   DEF.forEach(([id,name,emo,kind])=>{if(!db.lists.find(l=>l.id===id))db.lists.push({id,name,emo,kind,items:[]})});
+  db.lists.forEach(l=>{l.items=Array.isArray(l.items)?l.items:Object.values(l.items||{})});
+  if(!Array.isArray(db.hist))db.hist=Object.values(db.hist);
+  if(!Array.isArray(db.log))db.log=Object.values(db.log);
+  for(const k in SET_DEF)if(db.set[k]===undefined)db.set[k]=JSON.parse(JSON.stringify(SET_DEF[k]));
 }
 let saveT;
 function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
 function saveNow(){try{localStorage.setItem('mm_db',JSON.stringify(db))}catch(e){toast('Mentési hiba: '+e.message)}syncLibSoon()}
-/* Android Auto menühöz: könyvtár-pillanatkép a natív oldalnak */
-let syncT;
-function syncLibSoon(){clearTimeout(syncT);syncT=setTimeout(syncLib,1500)}
-function artKey(t){if(!t)return '';if(t.thumb)return 'web:'+t.thumb;if(t.src==='local')return 'local:'+t.ref;return 'emoji:'+SRC[t.src][1]}
-function syncLib(){
-  const tracks={};
-  Object.values(db.tracks).forEach(t=>{if(t.src!=='radio'||t.fav)tracks[t.id]={t:t.title,a:t.artist||SRC[t.src][0],i:artKey(t)}});
-  const recent=[];for(let i=db.hist.length-1;i>=0&&recent.length<30;i--){const id=db.hist[i];if(!recent.includes(id)&&db.tracks[id]){recent.push(id);const t=db.tracks[id];if(!tracks[id])tracks[id]={t:t.title,a:t.artist||'',i:artKey(t)}}}
-  let rec=cur()&&cur().src!=='radio'?candidates(20).map(x=>x.t.id):[];
-  if(rec.length<20)Object.values(db.tracks).filter(t=>t.src!=='radio'&&!rec.includes(t.id)).sort((a,b)=>(b.plays||0)-(a.plays||0)).slice(0,20-rec.length).forEach(t=>rec.push(t.id));
-  const snap={lists:db.lists.map(l=>({id:l.id,name:l.name,emo:l.emo,items:l.items.filter(i=>db.tracks[i])})),season:seasonIds(),tracks,
-    radios:Object.values(db.tracks).filter(t=>t.src==='radio'&&t.fav).map(t=>t.id),recent,rec};
-  try{A.syncLibrary(JSON.stringify(snap))}catch(e){}
-}
 const cur=()=>P.cur?db.tracks[P.cur]:null;
-const listById=id=>db.lists.find(l=>l.id===id);
+function listById(id){
+  if(String(id).startsWith('auto_')){const a=AUTO.find(x=>x[0]===id);return a?{id,name:a[1],emo:a[2],kind:'auto',items:autoItems(id)}:null}
+  return db.lists.find(l=>l.id===id);
+}
+function autoItems(id){
+  const all=Object.values(db.tracks).filter(t=>t.src!=='radio'),now=Date.now();
+  if(id==='auto_old')return all.filter(t=>(t.plays||0)>=3&&(t.last||0)<now-30*D).sort((a,b)=>(b.plays||0)-(a.plays||0)).slice(0,100).map(t=>t.id);
+  if(id==='auto_top')return all.filter(t=>(t.plays||0)>0).sort((a,b)=>(b.plays||0)-(a.plays||0)).slice(0,100).map(t=>t.id);
+  if(id==='auto_new')return all.sort((a,b)=>(b.added||0)-(a.added||0)).slice(0,100).map(t=>t.id);
+  return [];
+}
+function setSet(k,v){
+  db.set[k]=v;save();
+  if(k==='shake')A.setPref('shake',v?'1':'0');
+  if(k==='norm')applyVol();
+  if(k==='city'){db.set.geo=null;loadWeather()}
+  if(k==='lfKey'&&v)ensureArtist(cur());
+}
 
+/* ---------------- Évszak, napszak, időjárás ---------------- */
 function seasonIds(){
   const d=new Date(),m=d.getMonth()+1,day=d.getDate(),r=[];
   if(m===12&&day<=26)r.push('kar');
   if((m===10&&day>=15)||(m===11&&day<=1))r.push('hall');
   r.push(m===12||m<=2?'tel':m<=5?'tavasz':m<=8?'nyar':'osz');
   return r;
+}
+let W=null;
+async function loadWeather(){
+  try{
+    let g=db.set.geo;
+    if(!g||g.q!==db.set.city){
+      const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=hu&name='+enc(db.set.city||'Budapest'));
+      const j=await r.json();const x=j.results&&j.results[0];if(!x)return;
+      g=db.set.geo={q:db.set.city,name:x.name,lat:x.latitude,lon:x.longitude};save();
+    }
+    const r2=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+g.lat+'&longitude='+g.lon+'&current=weather_code,temperature_2m');
+    const j2=await r2.json();
+    W={code:j2.current.weather_code,temp:j2.current.temperature_2m,ts:Date.now()};
+    if(tab==='lists'&&!listView)render();
+  }catch(e){}
+}
+function wInfo(c){
+  if(c==null)return null;
+  if(c<=1)return ['☀️','napos','bold'];
+  if(c<=3)return ['☁️','felhős',null];
+  if(c===45||c===48)return ['🌫️','ködös','mel'];
+  if((c>=51&&c<=67)||(c>=80&&c<=82))return ['🌧️','esős','mel'];
+  if((c>=71&&c<=77)||c===85||c===86)return ['❄️','havas','tel'];
+  if(c>=95)return ['⛈️','viharos','mel'];
+  return null;
+}
+/** Hangulat-javaslat: előbb az időjárás, aztán a napszak */
+function moodNow(){
+  const w=W&&wInfo(W.code);
+  if(w&&w[2])return {id:w[2],why:w[0]+' '+w[1]+' idő'+(W.temp!=null?' · '+Math.round(W.temp)+'°C':'')};
+  const h=new Date().getHours();
+  if(h>=5&&h<10)return {id:'bold',why:'🌅 reggel'};
+  if(h>=21||h<5)return {id:'mel',why:'🌙 késő este'};
+  if(h>=17)return {id:'erz',why:'🌆 este'};
+  return null;
 }
 
 /* ---------------- Számok ---------------- */
@@ -169,6 +235,7 @@ function cleanYtTitle(t){return String(t||'').replace(/\s*[\(\[][^\)\]]*(officia
 function cleanCh(c){return String(c||'').replace(/\s*-\s*Topic$/i,'').replace(/VEVO$/i,'').replace(/\s*Official$/i,'').trim()}
 function ytId(u){const m=String(u||'').match(/(?:[?&]v=|youtu\.be\/|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null}
 function cleanGenre(g){g=String(g||'').trim();if(/^\(?\d+\)?$/.test(g))return '';return g.replace(/^\(\d+\)/,'').trim()}
+const gen=t=>t.genre||t.genreAuto||'';
 function splitInto(t,raw,channel){
   let title=cleanYtTitle(raw),artist='';
   const sp=artistSplit(title);
@@ -184,71 +251,128 @@ function addYt(vid,rawTitle,channel){
 }
 function urlFor(t){return t.src==='local'?'/local?u='+enc(t.ref):t.ref}
 
+/* ---------------- Last.fm: műfaj és hasonló előadók ---------------- */
+function akey(a){return norm(a).replace(/\s*(feat|ft)\.?\s.*$/,'').replace(/\s+/g,' ').trim()}
+const arr=x=>Array.isArray(x)?x:(x?[x]:[]);
+const lfBusy={};
+async function ensureArtist(t){
+  const k=db.set.lfKey,a=t&&t.artist;
+  if(!k||!a||t.src==='radio')return;
+  const key=akey(a);if(!key||lfBusy[key])return;
+  const c=db.artists[key];
+  if(c&&Date.now()-c.ts<30*D){autoGenre(t,c);return}
+  lfBusy[key]=1;
+  try{
+    const base='https://ws.audioscrobbler.com/2.0/?format=json&autocorrect=1&api_key='+enc(k)+'&artist='+enc(a);
+    const [i,s]=await Promise.all([nget(base+'&method=artist.getinfo'),nget(base+'&method=artist.getsimilar&limit=40')]);
+    const ji=JSON.parse(i.body||'{}'),js=JSON.parse(s.body||'{}');
+    if(ji.error&&ji.error!==6)throw new Error(ji.message);
+    const tags=arr(ji.artist&&ji.artist.tags&&ji.artist.tags.tag).map(x=>String(x.name).toLowerCase()).filter(x=>x!=='seen live').slice(0,6);
+    const sim=arr(js.similarartists&&js.similarartists.artist).map(x=>akey(x.name)).filter(Boolean);
+    db.artists[key]={tags,sim,ts:Date.now()};autoGenre(t,db.artists[key]);save();
+  }catch(e){}
+  delete lfBusy[key];
+}
+function autoGenre(t,c){if(!t.genre&&!t.genreAuto&&c.tags&&c.tags[0]){t.genreAuto=c.tags[0];save();if(P.cur===t.id&&tab==='most')render()}}
+
 /* ---------------- Lejátszó ---------------- */
-const P={cur:null,kind:null,loaded:false,playing:false,pos:0,dur:0,queue:[],qi:0,mode:'smart',listId:null,shuffle:false,video:false,browsing:false};
-const audio=new Audio();audio.preload='auto';
+const P={cur:null,kind:null,loaded:false,playing:false,pos:0,dur:0,queue:[],qi:0,mode:'smart',listId:null,shuffle:false,
+  video:false,browsing:false,vol:1,xf:false,sleep:null,fade:null,listened:0,lstart:Date.now()};
+const AU=[new Audio(),new Audio()];let ai=0;const au=()=>AU[ai];
 let errCount=0;
-audio.addEventListener('playing',()=>{errCount=0;setPlaying(true)});
-audio.addEventListener('pause',()=>setPlaying(false));
-audio.addEventListener('ended',()=>{if(P.kind==='audio')next(true)});
-audio.addEventListener('timeupdate',()=>{if(P.kind==='audio'){P.pos=audio.currentTime;P.dur=isFinite(audio.duration)?audio.duration:0;tick()}});
-audio.addEventListener('loadedmetadata',()=>{if(P.kind==='audio'){P.dur=isFinite(audio.duration)?audio.duration:0;sess()}});
-audio.addEventListener('error',()=>{
-  if(P.kind!=='audio'||!audio.getAttribute('src'))return;
-  errCount++;toast('Nem lejátszható: '+(cur()?.title||''));
-  if(errCount<5)setTimeout(()=>next(true),1300);
+AU.forEach(a=>{
+  a.preload='auto';
+  a.addEventListener('playing',()=>{if(a!==au())return;errCount=0;setPlaying(true)});
+  a.addEventListener('pause',()=>{if(a!==au()||P.xf)return;setPlaying(false)});
+  a.addEventListener('ended',()=>{if(a!==au()||P.kind!=='audio')return;next(true)});
+  a.addEventListener('timeupdate',()=>{if(a!==au()||P.kind!=='audio')return;P.pos=a.currentTime;P.dur=isFinite(a.duration)?a.duration:0;tick();maybeCrossfade()});
+  a.addEventListener('loadedmetadata',()=>{if(a!==au()||P.kind!=='audio')return;P.dur=isFinite(a.duration)?a.duration:0;sess()});
+  a.addEventListener('error',()=>{
+    if(a!==au()||P.kind!=='audio'||!a.getAttribute('src'))return;
+    errCount++;toast('Nem lejátszható: '+(cur()?.title||''));
+    if(errCount<5)setTimeout(()=>next(true),1300);
+  });
 });
 function setPlaying(v){if(P.playing===v)return;P.playing=v;renderCtl();sess()}
+function artKey(t){if(!t)return '';if(t.thumb)return 'web:'+t.thumb;if(t.src==='local')return 'local:'+t.ref;return 'emoji:'+SRC[t.src][1]}
 function sess(){
   const t=cur();
   A.session(t?(t.title||'MillMusic'):'MillMusic',t?(t.artist||SRC[t.src][0]):'',!!P.playing,Math.round((P.pos||0)*1000),Math.round((P.dur||0)*1000),artKey(t));
 }
-function stopAudio(){audio.pause();audio.removeAttribute('src');try{audio.load()}catch(e){}}
+/** Hangerő-kiegyenlítés (közelítő): az mp3-ak általában hangosabbak, mint a YouTube normalizált hangja */
+function trackGain(t){
+  if(!t)return 1;
+  let g=t.gain||1;
+  if(db.set.norm){if(t.src==='local'||t.src==='url')g*=0.8;else if(t.src==='radio')g*=0.85}
+  return g;
+}
+function applyVol(){
+  if(P.xf)return;
+  const v=Math.max(0,Math.min(1,P.vol*trackGain(cur())));
+  if(P.kind==='yt')A.ytCmd('vol',v);else au().volume=v;
+}
+function stopEl(a){a.pause();a.removeAttribute('src');try{a.load()}catch(e){}}
+function stopAudio(){endXf();AU.forEach(stopEl)}
+function logListen(){
+  if(P.cur&&P.listened>=10){db.log.push({id:P.cur,ts:P.lstart,s:P.listened});if(db.log.length>5000)db.log.splice(0,db.log.length-5000)}
+  P.listened=0;P.lstart=Date.now();
+}
 
-function play(id){
+function play(id,opt={}){
   const t=db.tracks[id];if(!t)return;
-  P.cur=id;P.loaded=true;P.pos=0;P.dur=t.dur||0;P.playing=false;
-  t.plays=(t.plays||0)+1;db.hist.push(id);if(db.hist.length>300)db.hist.splice(0,db.hist.length-300);
+  logListen();
+  if(!opt.xf)endXf();
+  P.cur=id;P.loaded=true;P.pos=0;P.dur=t.dur||0;
+  if(!opt.xf)P.playing=false;
+  t.plays=(t.plays||0)+1;t.last=Date.now();
+  db.hist.push(id);if(db.hist.length>300)db.hist.splice(0,db.hist.length-300);
   db.set.last=id;save();
   if(t.src==='yt'){
     if(P.kind==='audio')stopAudio();
     P.kind='yt';A.ytPlay(t.ref);
   }else{
     if(P.kind==='yt')A.ytStop();
-    P.kind='audio';audio.src=urlFor(t);audio.play().catch(()=>{});
+    P.kind='audio';
+    if(!opt.xf)stopEl(AU[1-ai]);
+    const a=au();a.src=urlFor(t);
+    if(!opt.xf)a.volume=Math.max(0,Math.min(1,P.vol*trackGain(t)));
+    a.play().catch(()=>{});
     if(t.src==='radio'&&t.uuid)rb('url/'+t.uuid).catch(()=>{});
   }
-  syncYtView();render();sess();
+  lyrReset();ensureArtist(t);syncYtView();render();sess();
 }
 function playSmart(id){P.mode='smart';P.listId=null;P.queue=[id];P.qi=0;play(id)}
 function playList(lid,shuffle,startId){
-  const l=listById(lid);if(!l)return;
+  const l=listById(lid);if(!l)return false;
   let q=l.items.filter(i=>db.tracks[i]);
-  if(!q.length)return toast('A lista üres');
+  if(!q.length){toast('A lista üres');return false}
   if(shuffle)q=shuf(q);
   P.mode='list';P.listId=lid;P.shuffle=!!shuffle;P.queue=q;
   P.qi=startId?Math.max(0,q.indexOf(startId)):0;
-  play(q[P.qi]);
+  play(q[P.qi]);return true;
+}
+function startDefault(){
+  for(const id of seasonIds()){const l=listById(id);if(l&&l.items.some(i=>db.tracks[i]))return playList(id,true)}
+  const m=moodNow();if(m){const l=listById(m.id);if(l&&l.items.some(i=>db.tracks[i]))return playList(m.id,true)}
+  const all=Object.values(db.tracks).filter(t=>t.src!=='radio');
+  if(all.length)return playSmart(all[Math.floor(Math.random()*all.length)].id);
+  toast('Még nincs zene – adj hozzá a Könyvtárban vagy a YouTube fülön');
 }
 function togglePlay(){
-  if(!P.cur){
-    for(const id of seasonIds()){const l=listById(id);if(l&&l.items.some(i=>db.tracks[i]))return playList(id,true)}
-    const all=Object.values(db.tracks).filter(t=>t.src!=='radio');
-    if(all.length)return playSmart(all[Math.floor(Math.random()*all.length)].id);
-    return toast('Még nincs zene – adj hozzá a Könyvtárban vagy a YouTube fülön');
-  }
+  if(!P.cur)return startDefault();
   if(!P.loaded)return play(P.cur);
   if(P.kind==='yt')A.ytCmd(P.playing?'pause':'play',0);
-  else{if(audio.paused)audio.play().catch(()=>{});else audio.pause()}
+  else{endXf();const a=au();if(a.paused)a.play().catch(()=>{});else a.pause()}
 }
 function seek(s){
   if(P.kind==='yt')A.ytCmd('seek',s);
-  else if(isFinite(audio.duration))audio.currentTime=s;
+  else{endXf();if(isFinite(au().duration))au().currentTime=s}
   P.pos=s;tick();sess();
 }
 let recBusy=false;
 function next(auto){
   const c=cur();
+  if(auto&&P.sleep&&P.sleep.mode==='track'){P.sleep=null;P.vol=1;toast('Elalvási időzítő: vége');render();return}
   if(!auto&&c&&P.pos<30&&P.dur>60){c.skips=(c.skips||0)+1;save()}
   if(P.mode==='list'&&P.queue.length){
     P.qi++;
@@ -268,26 +392,62 @@ function prev(){
 }
 function playNextUp(id){P.queue.splice(P.qi+1,0,id);toast('Következőnek beállítva')}
 
-/* ---------------- Okos ajánlás (cím szavai + előadó + műfaj) ---------------- */
+/* ---------------- Átúsztatás (crossfade, csak mp3 → mp3) ---------------- */
+let xfT=null,xfOld=null;
+function peekNext(){
+  if(P.mode==='list'&&P.queue.length)return P.queue[(P.qi+1)%P.queue.length];
+  if(P.qi<P.queue.length-1)return P.queue[P.qi+1];
+  const c=candidates(1)[0];return c&&c.s>1.2?c.t.id:null;
+}
+function maybeCrossfade(){
+  const cf=+db.set.cf||0;
+  if(!cf||P.xf||(P.sleep&&P.sleep.mode==='track'))return;
+  const c=cur();if(!c||c.src==='radio'||!P.dur||P.dur<cf*2+10||P.dur-P.pos>cf)return;
+  const nid=peekNext(),nt=nid&&db.tracks[nid];
+  if(!nt||nt.src==='yt'||nt.src==='radio'||nid===c.id)return;
+  if(P.mode==='list'&&P.queue.length)P.qi=(P.qi+1)%P.queue.length;
+  else if(P.qi<P.queue.length-1)P.qi++;
+  else{P.queue.push(nid);P.qi=P.queue.length-1}
+  const old=au(),v0=old.volume;
+  P.xf=true;xfOld=old;ai=1-ai;
+  const nu=au();nu.volume=0;
+  play(nid,{xf:true});
+  const tv=Math.max(0,Math.min(1,P.vol*trackGain(nt))),t0=Date.now();
+  clearInterval(xfT);
+  xfT=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/(cf*1000));old.volume=v0*(1-k);nu.volume=tv*k;if(k>=1)endXf()},100);
+}
+function endXf(){
+  if(!P.xf)return;
+  clearInterval(xfT);P.xf=false;
+  if(xfOld){stopEl(xfOld);xfOld=null}
+  applyVol();
+}
+
+/* ---------------- Okos ajánlás ---------------- */
 const STOP=new Set('the and feat feat. ft official video lyrics lyric audio music hd remastered remaster version edit radio mix with from for you your are this that what klip hivatalos videoklip videoclip dalszoveg zene egy az es nem meg van vagy mint topic prod full album extended original new visualizer live remix cover ver vol part'.split(' '));
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 function words(t){return [...new Set(norm(t.title).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!STOP.has(w)&&!/^\d+$/.test(w)))]}
-function artistOf(t){return norm(t.artist).replace(/\s*(feat|ft)\.?\s.*$/,'').trim()}
-function score(a,b){
+function score(a,b,moodSet){
   let s=0;
-  const aa=artistOf(a),ba=artistOf(b);
+  const aa=akey(a.artist||''),ba=akey(b.artist||'');
   if(aa&&aa===ba)s+=3;
-  if(a.genre&&b.genre&&norm(a.genre)===norm(b.genre))s+=2;
+  const ca=aa&&db.artists[aa],cb=ba&&db.artists[ba];
+  if(ca&&ba&&ca.sim.includes(ba))s+=2.5;
+  const ga=norm(gen(a)),gb=norm(gen(b));
+  if(ga&&ga===gb)s+=2;
+  if(ca&&cb)s+=Math.min(cb.tags.filter(x=>ca.tags.includes(x)).length,3)*0.6;
   const wa=words(a);s+=words(b).filter(w=>wa.includes(w)).length*1.5;
+  if(moodSet&&moodSet.has(b.id))s+=0.8;
   s-=(b.skips||0)*0.7;s+=Math.min(b.plays||0,10)*0.05;s+=Math.random()*0.6;
   return s;
 }
 function candidates(n){
   const c=cur();if(!c)return [];
   const recent=new Set(db.hist.slice(-25));
+  const m=moodNow(),ml=m&&listById(m.id),ms=ml?new Set(ml.items):null;
   return Object.values(db.tracks)
     .filter(t=>t.id!==c.id&&!recent.has(t.id)&&t.src!=='radio')
-    .map(t=>({t,s:score(c,t)})).sort((x,y)=>y.s-x.s).slice(0,n);
+    .map(t=>({t,s:score(c,t,ms)})).sort((x,y)=>y.s-x.s).slice(0,n);
 }
 async function recommendNext(){
   const c=cur();if(!c)return null;
@@ -299,7 +459,10 @@ async function recommendNext(){
   const list=candidates(5);
   if(list.length&&list[0].s>1.2)return list[0].t.id;
   if(db.set.ytKey){
-    const q=[c.artist,...words(c).slice(0,3)].filter(Boolean).join(' ')||c.title;
+    const ca=db.artists[akey(c.artist||'')];
+    let q;
+    if(ca&&ca.sim.length&&Math.random()<0.6)q=ca.sim[Math.floor(Math.random()*Math.min(10,ca.sim.length))];
+    else q=[c.artist,...words(c).slice(0,3)].filter(Boolean).join(' ')||c.title;
     try{
       const res=await ytSearch(q);
       const recent=new Set(db.hist.slice(-40));
@@ -312,25 +475,48 @@ async function recommendNext(){
   return all.length?all[Math.floor(Math.random()*all.length)].id:null;
 }
 
-/* ---------------- Android Auto: menüből / hanggal indítás ---------------- */
-function playMediaId(id){
-  const p=String(id||'').split('|');
-  if(p[0]==='ls')playList(p[1],true);
-  else if(p[0]==='lp')playList(p[1],false,p[2]);
-  else if(p[0]==='t'&&db.tracks[p[1]])playSmart(p[1]);
+/* ---------------- Időzítők: elalvás, ébresztő felerősítés, hallgatási idő ---------------- */
+function setSleep(v){
+  if(v===0){P.sleep=null;P.vol=1;applyVol();toast('Időzítő kikapcsolva')}
+  else if(v==='track'){P.sleep={mode:'track'};toast('A szám végén leáll')}
+  else{P.sleep={mode:'time',end:Date.now()+v*60000};toast('Leáll '+v+' perc múlva')}
+  closeSheet();render();
 }
-async function voiceSearch(q){
-  const n=norm(q).replace(/\b(lista|listat|playlist|zene|zenet|zenek|a|az|the|radio|radiot)\b/g,' ').replace(/\s+/g,' ').trim();
-  if(!n){if(!P.playing)togglePlay();return}
-  const l=db.lists.find(x=>norm(x.name)===n)||db.lists.find(x=>norm(x.name).includes(n)||n.includes(norm(x.name)));
-  if(l&&l.items.some(i=>db.tracks[i]))return playList(l.id,true);
-  const ws=n.split(' ');
-  const hits=Object.values(db.tracks).filter(t=>(t.src!=='radio'||t.fav)&&ws.every(w=>norm(t.title+' '+t.artist).includes(w)));
-  if(hits.length){hits.sort((a,b)=>(b.plays||0)-(a.plays||0));return playSmart(hits[0].id)}
-  if(db.set.ytKey){
-    try{const r=await ytSearch(q);if(r.length){const t=addYt(r[0].id,r[0].title,r[0].channel);return playSmart(t.id)}}catch(e){}
+function sleepSheet(){
+  const o=[10,20,30,45,60,90].map(m=>`<button class="mi" onclick="setSleep(${m})">⏾  ${m} perc</button>`).join('');
+  openSheet(`<div class="hd">Elalvási időzítő</div><div class="muted" style="margin:0 4px 6px">Az utolsó 30 másodpercben fokozatosan lehalkít.</div>${o}
+    <button class="mi" onclick="setSleep('track')">⏹  Az aktuális szám végén</button>
+    ${P.sleep?`<button class="mi" style="color:var(--bad)" onclick="setSleep(0)">✕  Kikapcsolás</button>`:''}`);
+}
+function sleepText(){
+  if(!P.sleep)return '';
+  if(P.sleep.mode==='track')return '⏾ szám végén';
+  return '⏾ '+Math.max(1,Math.ceil((P.sleep.end-Date.now())/60000))+' perc';
+}
+setInterval(()=>{
+  if(P.playing&&P.cur)P.listened++;
+  if(P.sleep&&P.sleep.mode==='time'){
+    const r=(P.sleep.end-Date.now())/1000;
+    if(r<=0){P.sleep=null;if(P.playing)togglePlay();P.vol=1;setTimeout(applyVol,800);toast('Elalvási időzítő: leállítva');render()}
+    else if(r<=30){P.vol=r/30;applyVol()}
+    const st=$('#sleepTag');if(st)st.textContent=sleepText();
   }
-  toast('Nem találtam: '+q);
+  if(P.sleep&&P.sleep.mode==='track'&&P.dur&&P.dur-P.pos<15&&P.playing){P.vol=Math.max(0,(P.dur-P.pos)/15);applyVol()}
+  if(P.fade){const k=(Date.now()-P.fade.t0)/P.fade.dur;P.vol=Math.min(1,0.05+k*0.95);applyVol();if(k>=1)P.fade=null}
+},1000);
+function onAlarm(list){
+  P.vol=0.05;P.fade={t0:Date.now(),dur:60000};
+  go('most');
+  if(!(list&&playList(list,true)))startDefault();
+  toast('⏰ Jó reggelt!');
+}
+
+/* ---------------- Gyors kedvenc ---------------- */
+function quickAdd(){
+  const t=cur();if(!t)return;
+  let l=listById(db.set.quickList);if(!l||l.kind==='auto')l=listById('kedv');
+  if(l.items.includes(t.id))return toast('Már benne van: '+l.emo+' '+l.name);
+  l.items.push(t.id);save();toast(l.emo+' Hozzáadva: '+l.name);render();
 }
 
 /* ---------------- YouTube ---------------- */
@@ -342,8 +528,8 @@ async function ytSearch(q){
   if(j.error)throw new Error(j.error.message||'hiba');
   return (j.items||[]).filter(i=>i.id&&i.id.videoId).map(i=>({id:i.id.videoId,title:decodeHtml(i.snippet.title),channel:i.snippet.channelTitle,thumb:(i.snippet.thumbnails&&i.snippet.thumbnails.default||{}).url}));
 }
-function browse(url){P.browsing=true;lastYtMode='browse';A.ytBrowse(url||'https://m.youtube.com/')}
 let lastYtMode=null;
+function browse(url){P.browsing=true;lastYtMode='browse';A.ytBrowse(url||'https://m.youtube.com/')}
 function syncYtView(){
   if(P.browsing)return;
   const v=P.video&&P.kind==='yt'&&tab==='most'&&!listView;
@@ -367,41 +553,91 @@ function stTrack(s){
     artist:'Rádió'+(s.countrycode?' · '+s.countrycode:''),genre:String(s.tags||'').split(',')[0]||'',thumb:s.favicon||'',uuid:s.stationuuid,fav:false});
 }
 
+/* ---------------- Dalszöveg (lrclib.net) ---------------- */
+const LYR={};let lyrOpen=false,lyrLines=null,lyrIdx=-1;
+function lyrReset(){lyrLines=null;lyrIdx=-1;if(lyrOpen)openLyrics()}
+async function fetchLyrics(t){
+  try{
+    let res=await nget('https://lrclib.net/api/get?artist_name='+enc(t.artist||'')+'&track_name='+enc(t.title)+(P.dur?'&duration='+Math.round(P.dur):''));
+    let j=null;
+    if(res.code===200)j=JSON.parse(res.body);
+    if(!j||(!j.syncedLyrics&&!j.plainLyrics&&!j.instrumental)){
+      res=await nget('https://lrclib.net/api/search?q='+enc(((t.artist||'')+' '+t.title).trim()));
+      const a=JSON.parse(res.body||'[]');j=Array.isArray(a)?a.find(x=>x.syncedLyrics||x.plainLyrics)||a[0]:null;
+    }
+    if(!j)return null;
+    return {synced:j.syncedLyrics||'',plain:j.plainLyrics||'',inst:!!j.instrumental};
+  }catch(e){return null}
+}
+async function openLyrics(){
+  const t=cur();if(!t)return;
+  openSheet(`<div class="hd">📝 ${esc(t.title)}</div><div class="muted" style="margin:-4px 4px 10px">${esc(t.artist||'')}</div><div id="lyr" class="muted">Keresés…</div>`);
+  lyrOpen=true;
+  const k=t.id;
+  if(!(k in LYR))LYR[k]=await fetchLyrics(t);
+  if(!lyrOpen||P.cur!==k)return;
+  const r=LYR[k],el=$('#lyr');if(!el)return;
+  lyrLines=null;lyrIdx=-1;
+  if(!r)el.textContent='Nem találtam dalszöveget. (Pontos cím és előadó segít: ✏️ Szerkesztés)';
+  else if(r.inst)el.textContent='Instrumentális szám.';
+  else if(r.synced){
+    lyrLines=[];
+    r.synced.split('\n').forEach(row=>{const m=row.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);if(m)lyrLines.push({t:+m[1]*60+ +m[2],x:m[3].trim()})});
+    el.className='';el.innerHTML=lyrLines.map((l,i)=>`<div class="ly" id="ly${i}">${esc(l.x)||'♪'}</div>`).join('')+'<div style="height:30vh"></div>';
+    lyrTick();
+  }else{el.className='';el.innerHTML='<div style="white-space:pre-wrap;line-height:1.6;font-size:16px">'+esc(r.plain)+'</div>'}
+}
+function lyrTick(){
+  if(!lyrOpen||!lyrLines)return;
+  let i=-1;for(let k=0;k<lyrLines.length;k++){if(lyrLines[k].t<=P.pos+0.3)i=k;else break}
+  if(i===lyrIdx)return;
+  const o=$('#ly'+lyrIdx);if(o)o.classList.remove('on');
+  lyrIdx=i;const n=$('#ly'+i);
+  if(n){n.classList.add('on');n.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+
 /* ---------------- Natív → felület ---------------- */
 const HTTP={};let hid=0;
-function nget(url){return new Promise(res=>{const id=++hid;HTTP[id]=res;A.httpGet(url,id)})}
+function nget(url){return new Promise(res=>{const id=++hid;HTTP[id]=res;A.httpGet(url,id);setTimeout(()=>{if(HTTP[id]){delete HTTP[id];res({code:0,body:''})}},20000)})}
 window.MM={
   onYt(json){
     let o;try{o=JSON.parse(json)}catch(e){return}
     if(o.type==='state'){
       if(o.playing&&P.kind!=='yt'&&o.vid&&P.browsing){ // böngészés közben indított videó → ez lesz az aktuális
         if(P.kind==='audio')stopAudio();
+        logListen();
         const t=addYt(o.vid,'','');P.cur=t.id;P.kind='yt';P.loaded=true;P.mode='smart';P.queue=[t.id];P.qi=0;
-        db.hist.push(t.id);save();render();
+        db.hist.push(t.id);t.plays=(t.plays||0)+1;t.last=Date.now();save();render();
       }
-      if(P.kind==='yt'){P.playing=!!o.playing;renderCtl();sess()}
+      if(P.kind==='yt'){P.playing=!!o.playing;if(o.playing)applyVol();renderCtl();sess()}
     }else if(o.type==='time'){
       if(P.kind==='yt'){const had=P.dur;P.pos=o.t;P.dur=o.d;tick();if(!had&&o.d)sess()}
     }else if(o.type==='ended'){
       if(P.kind==='yt')next(true);
     }else if(o.type==='title'){
       const t=o.vid&&db.tracks['y_'+o.vid];
-      if(t&&(t.title==='YouTube videó'||!t.title)){splitInto(t,o.title,'');save();render();if(P.cur===t.id)sess()}
+      if(t&&(t.title==='YouTube videó'||!t.title)){splitInto(t,o.title,'');save();render();ensureArtist(t);if(P.cur===t.id)sess()}
     }
   },
   onMedia(cmd,arg,s){
     if(cmd==='playId')return playMediaId(s);
     if(cmd==='search')return voiceSearch(s);
+    if(cmd==='quickAdd')return quickAdd();
+    if(cmd==='alarm')return onAlarm(s);
     if(cmd==='play'){if(!P.playing)togglePlay()}
     else if(cmd==='pause'){if(P.playing)togglePlay()}
     else if(cmd==='next')next();
     else if(cmd==='prev')prev();
     else if(cmd==='seek')seek(arg/1000);
   },
+  onAudioDevice(kind,name){
+    if(kind==='in'){if(db.set.btResume&&P.cur&&!P.playing){togglePlay();toast('▶ Folytatás'+(name?': '+name:''))}}
+    else if(kind==='out'){if(P.playing)togglePlay()}
+  },
   onLocalTracks(json){
-    let arr=[];try{arr=JSON.parse(json)}catch(e){}
+    let list=[];try{list=JSON.parse(json)}catch(e){}
     let n=0;
-    arr.forEach(m=>{
+    list.forEach(m=>{
       const id='l_'+hash(m.uri);
       const base=String(m.name||'').replace(/\.[^.]+$/,'');
       let title=m.title||base,artist=m.artist||'';
@@ -410,7 +646,7 @@ window.MM={
       if(ex){Object.assign(ex,{title,artist,genre:cleanGenre(m.genre)||ex.genre,album:m.album||'',dur:(+m.dur||0)/1000})}
       else{addTrack({id,src:'local',ref:m.uri,title,artist,genre:cleanGenre(m.genre),album:m.album||'',dur:(+m.dur||0)/1000});n++}
     });
-    save();toast(arr.length?`${arr.length} szám beolvasva (${n} új)`:'Nem találtam zenefájlt');
+    save();toast(list.length?`${list.length} szám beolvasva (${n} új)`:'Nem találtam zenefájlt');
     render();
   },
   onScanProgress(n){toast('Beolvasás… '+n+' szám')},
@@ -425,7 +661,7 @@ window.MM={
         const r=await nget('https://www.youtube.com/oembed?format=json&url='+enc('https://www.youtube.com/watch?v='+vid));
         try{const j=JSON.parse(r.body);splitInto(t,j.title,j.author_name);save()}catch(e){}
       }
-      render();return addToListSheet(t.id,true);
+      ensureArtist(t);render();return addToListSheet(t.id,true);
     }
     if(/\.(mp3|m4a|aac|ogg|opus|flac|wav)(\?|$)/i.test(url)){const t=addUrlTrack(url,'','');render();return addToListSheet(t.id,true)}
     toast('Ezt a linket nem tudom lejátszani');
@@ -435,7 +671,7 @@ window.MM={
     const vid=ytId(url);syncYtView();
     if(!vid)return toast('Nyiss meg egy videót, azt tudom hozzáadni');
     const t=addYt(vid,String(title||'').replace(/ - YouTube$/,''),'');
-    render();addToListSheet(t.id,true);
+    ensureArtist(t);render();addToListSheet(t.id,true);
   },
   onBrowseClose(){P.browsing=false;lastYtMode='hidden';syncYtView()},
   back(){
@@ -445,6 +681,44 @@ window.MM={
     return false;
   }
 };
+
+/* ---------------- Android Auto / MillCar: menüből és hanggal indítás ---------------- */
+function playMediaId(id){
+  const p=String(id||'').split('|');
+  if(p[0]==='ls')playList(p[1],true);
+  else if(p[0]==='lp')playList(p[1],false,p[2]);
+  else if(p[0]==='t'&&db.tracks[p[1]])playSmart(p[1]);
+}
+async function voiceSearch(q){
+  const n=norm(q).replace(/\b(lista|listat|playlist|zene|zenet|zenek|a|az|the|radio|radiot)\b/g,' ').replace(/\s+/g,' ').trim();
+  if(!n){if(!P.playing)togglePlay();return}
+  const all=db.lists.concat(AUTO.map(a=>listById(a[0])));
+  const l=all.find(x=>norm(x.name)===n)||all.find(x=>norm(x.name).includes(n)||n.includes(norm(x.name)));
+  if(l&&l.items.some(i=>db.tracks[i]))return playList(l.id,true);
+  const ws=n.split(' ');
+  const hits=Object.values(db.tracks).filter(t=>(t.src!=='radio'||t.fav)&&ws.every(w=>norm(t.title+' '+t.artist).includes(w)));
+  if(hits.length){hits.sort((a,b)=>(b.plays||0)-(a.plays||0));return playSmart(hits[0].id)}
+  if(db.set.ytKey){
+    try{const r=await ytSearch(q);if(r.length){const t=addYt(r[0].id,r[0].title,r[0].channel);return playSmart(t.id)}}catch(e){}
+  }
+  toast('Nem találtam: '+q);
+}
+/* Könyvtár-pillanatkép a natív menühöz (Android Auto, MillCar) */
+let syncT;
+function syncLibSoon(){clearTimeout(syncT);syncT=setTimeout(syncLib,1500)}
+function syncLib(){
+  const tracks={};
+  Object.values(db.tracks).forEach(t=>{if(t.src!=='radio'||t.fav)tracks[t.id]={t:t.title,a:t.artist||SRC[t.src][0],i:artKey(t)}});
+  const recent=[];
+  for(let i=db.hist.length-1;i>=0&&recent.length<30;i--){const id=db.hist[i];if(!recent.includes(id)&&db.tracks[id]){recent.push(id);const t=db.tracks[id];if(!tracks[id])tracks[id]={t:t.title,a:t.artist||'',i:artKey(t)}}}
+  const rec=cur()&&cur().src!=='radio'?candidates(20).map(x=>x.t.id):[];
+  if(rec.length<20)Object.values(db.tracks).filter(t=>t.src!=='radio'&&!rec.includes(t.id)).sort((a,b)=>(b.plays||0)-(a.plays||0)).slice(0,20-rec.length).forEach(t=>rec.push(t.id));
+  const m=moodNow();
+  const season=[...new Set(seasonIds().concat(m?[m.id]:[]))];
+  const lists=db.lists.concat(AUTO.map(a=>listById(a[0]))).map(l=>({id:l.id,name:l.name,emo:l.emo,items:l.items.filter(i=>db.tracks[i])}));
+  const snap={lists,season,tracks,radios:Object.values(db.tracks).filter(t=>t.src==='radio'&&t.fav).map(t=>t.id),recent,rec};
+  try{A.syncLibrary(JSON.stringify(snap))}catch(e){}
+}
 
 /* ---------------- Felhő (URL) ---------------- */
 function normCloudUrl(u){
@@ -462,6 +736,69 @@ function addUrlTrack(url,title,artist){
   return addTrack({id:'u_'+hash(url),src:'url',ref:url,title:t,artist:a||''});
 }
 
+/* ---------------- Firebase mentés ---------------- */
+function fbUrl(){
+  const u=String(db.set.fbUrl||'').trim().replace(/\/+$/,'');
+  if(!/^https:\/\//.test(u))return null;
+  return u+'/millmusic/backup.json'+(db.set.fbSecret?'?auth='+enc(db.set.fbSecret):'');
+}
+async function backupNow(silent){
+  const u=fbUrl();if(!u){if(!silent)toast('Add meg a Firebase adatbázis címét');return}
+  try{
+    const d=Object.assign({},db,{artists:null,savedAt:Date.now()});
+    const r=await fetch(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    if(!r.ok)throw new Error('HTTP '+r.status+' '+(await r.text()).slice(0,100));
+    db.set.lastBackup=Date.now();save();
+    if(!silent){toast('☁️ Mentve a Firebase-be');if($('#lb'))$('#lb').textContent=lastBackupText()}
+  }catch(e){if(!silent)toast('Mentési hiba: '+e.message)}
+}
+async function restoreNow(btn){
+  if(!btn.dataset.c){btn.dataset.c='1';btn.textContent='Biztos? (felülírja a mostanit)';return}
+  const u=fbUrl();if(!u)return toast('Add meg a Firebase adatbázis címét');
+  try{
+    const r=await fetch(u);const d=await r.json();
+    if(!d||!d.tracks)return toast('Nincs mentés ezen a címen');
+    d.set=Object.assign({},d.set||{},{fbUrl:db.set.fbUrl,fbSecret:db.set.fbSecret});
+    d.artists=db.artists;
+    localStorage.setItem('mm_db',JSON.stringify(d));load();closeSheet();render();
+    toast('Visszaállítva ('+new Date(d.savedAt||0).toLocaleString('hu-HU')+')');
+  }catch(e){toast('Hiba: '+e.message)}
+}
+function lastBackupText(){return db.set.lastBackup?'Utolsó mentés: '+new Date(db.set.lastBackup).toLocaleString('hu-HU'):'Még nem volt mentés'}
+function autoBackup(){if(db.set.fbUrl&&Date.now()-(db.set.lastBackup||0)>D)backupNow(true)}
+
+/* ---------------- Ismétlődések ---------------- */
+let DUPES=[];
+function dupKey(t){return akey(t.artist||'')+'|'+norm(cleanYtTitle(t.title)).replace(/\([^)]*\)|\[[^\]]*\]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function openDupes(){
+  const g={};
+  Object.values(db.tracks).filter(t=>t.src!=='radio').forEach(t=>{const k=dupKey(t);if(k.length>2)(g[k]=g[k]||[]).push(t.id)});
+  DUPES=Object.values(g).filter(x=>x.length>1);
+  if(!DUPES.length)return openSheet(`<div class="hd">🧹 Ismétlődések</div><div class="empty">Nincs ismétlődő szám. 👍</div>`);
+  openSheet(`<div class="hd">🧹 Ismétlődések (${DUPES.length})</div>
+    <div class="muted" style="margin:0 4px 8px">Összevonáskor a helyi fájl marad meg (ha van), a lejátszások és a listák átkerülnek rá.</div>
+    <button class="btn" style="width:100%;margin-bottom:8px" onclick="DUPES.forEach(mergeGroup);DUPES=[];closeSheet();render();toast('Összevonva')">Mind összevonása</button>
+    ${DUPES.map((ids,i)=>{const t=db.tracks[ids[0]];return `<div class="row" id="dg${i}"><div class="tt"><div class="t1">${esc(t.title)}</div>
+      <div class="t2">${esc(t.artist||'')} · ${ids.map(x=>SRC[db.tracks[x].src][0]).join(' + ')}</div></div>
+      <button class="btn sec sm" onclick="mergeGroup(DUPES[${i}]);this.parentNode.remove();render()">Összevonás</button></div>`}).join('')}`);
+}
+function mergeGroup(ids){
+  ids=ids.filter(x=>db.tracks[x]);if(ids.length<2)return;
+  const rank={local:0,url:1,yt:2};
+  ids.sort((a,b)=>(rank[db.tracks[a].src]-rank[db.tracks[b].src])||((db.tracks[b].plays||0)-(db.tracks[a].plays||0)));
+  const keep=db.tracks[ids[0]],others=ids.slice(1);
+  others.forEach(o=>{
+    const t=db.tracks[o];keep.plays=(keep.plays||0)+(t.plays||0);keep.skips=(keep.skips||0)+(t.skips||0);
+    keep.last=Math.max(keep.last||0,t.last||0);if(!keep.genre&&t.genre)keep.genre=t.genre;
+    delete db.tracks[o];
+  });
+  const sw=x=>others.includes(x)?keep.id:x;
+  db.lists.forEach(l=>{l.items=[...new Set(l.items.map(sw))]});
+  db.hist=db.hist.map(sw);db.log.forEach(e=>{e.id=sw(e.id)});
+  P.queue=P.queue.map(sw);if(others.includes(P.cur))P.cur=keep.id;
+  save();
+}
+
 /* ---------------- Felület ---------------- */
 const TABS=[['most','🎧','Most'],['lists','📚','Listák'],['lib','💿','Könyvtár'],['yt','▶️','YouTube'],['radio','📻','Rádió']];
 let tab='most',listView=null,libQ='',libF='all',ytQ='',ytRes=[],radioMode='fav',radioQ='',radioRes=[],radioLoading=false;
@@ -473,10 +810,10 @@ function thumbHtml(t){
   return `<div class="thumb">${e}</div>`;
 }
 function trackRow(t,opts={}){
-  const sub=[t.artist,t.genre,SRC[t.src][0]].filter(Boolean).join(' · ');
+  const sub=[t.artist,gen(t),SRC[t.src][0]].filter(Boolean).join(' · ');
   return `<div class="row${P.cur===t.id?' cur':''}" onclick="${opts.onclick||`playSmart('${t.id}');go('most')`}">
     ${thumbHtml(t)}<div class="tt"><div class="t1">${esc(t.title)}</div><div class="t2">${esc(sub)}</div></div>
-    ${opts.right||`<button class="dots" onclick="event.stopPropagation();trackMenu('${t.id}')">⋯</button>`}</div>`;
+    ${opts.right!==undefined?opts.right:`<button class="dots" onclick="event.stopPropagation();trackMenu('${t.id}')">⋯</button>`}</div>`;
 }
 function render(){
   $('#nav').innerHTML=TABS.map(([id,e,n])=>`<button class="${tab===id?'on':''}" onclick="go('${id}')"><b>${e}</b>${n}</button>`).join('');
@@ -506,6 +843,7 @@ function tick(){
   if(s&&!dragging)s.value=P.dur?Math.round(P.pos/P.dur*1000):0;
   const a=$('#tcur'),b=$('#tdur');
   if(a)a.textContent=fmt(P.pos);if(b)b.textContent=P.dur?fmt(P.dur):'–';
+  lyrTick();
 }
 
 function renderMost(){
@@ -517,7 +855,9 @@ function renderMost(){
       <div class="ctl"><button class="pp" id="pp" onclick="togglePlay()">${I.play}</button></div></div>`;
   }
   const isRadio=t.src==='radio';
-  const modeTxt=P.mode==='list'?('Lista: '+(listById(P.listId)||{}).name+(P.shuffle?' · kevert':'')):(isRadio?'Kedvenc rádiók':'Okos ajánlás');
+  const ql=listById(db.set.quickList)||listById('kedv');
+  const inQ=ql&&ql.items.includes(t.id);
+  const modeTxt=P.mode==='list'?('Lista: '+((listById(P.listId)||{}).name||'')+(P.shuffle?' · kevert':'')):(isRadio?'Kedvenc rádiók':'Okos ajánlás');
   const bg=t.thumb?`style="background-image:url('${esc(t.thumb)}');${isRadio?'background-size:60%;background-repeat:no-repeat;background-color:#24242f':''}"`:'';
   let up='';
   if(P.mode==='list'){
@@ -530,13 +870,16 @@ function renderMost(){
   return `<div class="vspace"></div><div class="np">
     <div class="art" ${bg}>${t.thumb?'':SRC[t.src][1]}</div>
     <div class="ti">${esc(t.title)}</div><div class="ar">${esc(t.artist||'')}</div>
-    <div class="tags"><span class="tag">${SRC[t.src][1]} ${SRC[t.src][0]}</span>${t.genre?`<span class="tag">${esc(t.genre)}</span>`:''}<span class="tag">${esc(modeTxt)}</span></div>
+    <div class="tags"><span class="tag">${SRC[t.src][1]} ${SRC[t.src][0]}</span>${gen(t)?`<span class="tag">${esc(gen(t))}</span>`:''}<span class="tag">${esc(modeTxt)}</span>${P.sleep?`<span class="tag" id="sleepTag">${sleepText()}</span>`:''}</div>
     ${isRadio?'<div style="height:24px"></div>':`<input type="range" id="seek" min="0" max="1000" value="0"
       oninput="dragging=true" onchange="dragging=false;if(P.dur)seek(this.value/1000*P.dur)">
     <div class="tm"><span id="tcur">0:00</span><span id="tdur">–</span></div>`}
     <div class="ctl"><button onclick="prev()">${I.prev}</button><button class="pp" id="pp" onclick="togglePlay()">${I.play}</button><button onclick="next()">${I.next}</button></div>
     <div class="acts">
+      <button class="btn sec sm" onclick="quickAdd()">${inQ?'❤️':'🤍'} ${esc(ql?ql.name:'Kedvencek')}</button>
       <button class="btn sec sm" onclick="addToListSheet('${t.id}')">＋ Listához</button>
+      ${!isRadio?`<button class="btn sec sm" onclick="openLyrics()">📝 Dalszöveg</button>`:''}
+      <button class="btn sec sm ${P.sleep?'on':''}" onclick="sleepSheet()">⏾ Időzítő</button>
       ${t.src==='yt'?`<button class="btn sec sm" onclick="toggleVideo()">${P.video?'🎵 Csak hang':'📺 Videó'}</button>`:''}
       ${isRadio?`<button class="btn sec sm" onclick="favToggle('${t.id}')">${t.fav?'★ Kedvenc':'☆ Kedvencekhez'}</button>`:`<button class="btn sec sm" onclick="editTrack('${t.id}')">✏️ Szerkesztés</button>`}
     </div></div>${up}`;
@@ -546,14 +889,17 @@ function renderLists(){
   let h='';
   if(!A.batteryOk())h+=`<div class="warn">⚠️ <b>Samsung akkumulátor:</b> engedélyezd a korlátlan háttérfutást, különben lezárt képernyőn leállhat a zene.
     <div class="flex" style="margin-top:9px"><button class="btn sm" onclick="A.requestBattery()">Engedélyezés</button><button class="btn sec sm" onclick="A.openAppSettings()">App beállítások</button></div></div>`;
-  const sid=seasonIds(),sl=sid.map(listById);
-  h+=`<h3>Most aktuális</h3>`+sl.map(l=>`<div class="banner" onclick="openList('${l.id}')"><div class="e">${l.emo}</div>
-    <div class="f1"><div style="font-weight:800;font-size:18px">${esc(l.name)}</div><div style="opacity:.8;font-size:13px">${l.items.length} szám</div></div>
-    <button class="btn" style="background:#fff2" onclick="event.stopPropagation();playList('${l.id}',true);go('most')">🔀 Indítás</button></div>`).join('<div style="height:8px"></div>');
+  const banner=(l,sub,cls)=>`<div class="banner ${cls||''}" onclick="openList('${l.id}')"><div class="e">${l.emo}</div>
+    <div class="f1"><div style="font-weight:800;font-size:18px">${esc(l.name)}</div><div style="opacity:.85;font-size:13px">${esc(sub)}</div></div>
+    <button class="btn" style="background:#fff2" onclick="event.stopPropagation();if(playList('${l.id}',true))go('most')">🔀 Indítás</button></div>`;
+  h+=`<h3>Most aktuális</h3>`+seasonIds().map(listById).map(l=>banner(l,l.items.length+' szám')).join('<div style="height:8px"></div>');
+  const m=moodNow();
+  if(m){const l=listById(m.id);if(l)h+='<div style="height:8px"></div>'+banner(l,m.why+' · '+l.items.length+' szám','b2')}
   const card=l=>`<div class="pl" onclick="openList('${l.id}')"><div class="e">${l.emo}</div><div class="n">${esc(l.name)}</div><div class="c">${l.items.length} szám</div></div>`;
   h+=`<h3>Évszakok és ünnepek</h3><div class="grid">${db.lists.filter(l=>l.kind==='season').map(card).join('')}</div>`;
   h+=`<h3>Hangulatok</h3><div class="grid">${db.lists.filter(l=>l.kind==='mood').map(card).join('')}</div>`;
-  const cu=db.lists.filter(l=>l.kind==='custom');
+  h+=`<h3>Automatikus</h3><div class="grid">${AUTO.map(a=>card(listById(a[0]))).join('')}</div>`;
+  const cu=db.lists.filter(l=>l.kind==='custom'||l.kind==='fav');
   h+=`<h3>Saját listák</h3><div class="grid">${cu.map(card).join('')}<div class="pl" onclick="newListSheet()" style="display:flex;align-items:center;justify-content:center;color:var(--mut);font-weight:600">＋ Új lista</div></div>`;
   return h;
 }
@@ -561,12 +907,14 @@ function openList(id){listView=id;render();$('#main').scrollTop=0}
 function renderListView(){
   const l=listById(listView);if(!l){listView=null;return renderLists()}
   const items=l.items.map(i=>db.tracks[i]).filter(Boolean);
+  const auto=l.kind==='auto';
   let h=`<div class="back"><button class="ib" onclick="listView=null;render()">←</button><h2 style="margin:0">${l.emo} ${esc(l.name)}</h2></div>
-    <div class="flex" style="margin:8px 0 14px;flex-wrap:wrap"><button class="btn" onclick="playList('${l.id}',false);go('most')">▶ Lejátszás</button><button class="btn sec" onclick="playList('${l.id}',true);go('most')">🔀 Keverés</button>
+    <div class="flex" style="margin:8px 0 14px;flex-wrap:wrap"><button class="btn" onclick="if(playList('${l.id}',false))go('most')">▶ Lejátszás</button><button class="btn sec" onclick="if(playList('${l.id}',true))go('most')">🔀 Keverés</button>
     ${l.kind==='custom'?`<button class="btn sec" onclick="renameList('${l.id}')">✏️</button><button class="btn sec" id="delL" onclick="delList('${l.id}')">🗑️</button>`:''}</div>`;
-  if(!items.length)return h+`<div class="empty">A lista üres.<br>Bármelyik számnál a ⋯ → „Listához” menüvel adhatsz hozzá.</div>`;
+  if(auto)h+=`<div class="muted" style="margin:-6px 2px 10px">Automatikusan frissülő lista.</div>`;
+  if(!items.length)return h+`<div class="empty">${auto?'Még nincs elég adat ehhez a listához.':'A lista üres.<br>Bármelyik számnál a ⋯ → „Listához” menüvel adhatsz hozzá.'}</div>`;
   return h+items.map(t=>trackRow(t,{onclick:`playList('${l.id}',false,'${t.id}');go('most')`,
-    right:`<button class="dots" onclick="event.stopPropagation();removeFromList('${l.id}','${t.id}')">✕</button>`})).join('');
+    right:auto?'':`<button class="dots" onclick="event.stopPropagation();removeFromList('${l.id}','${t.id}')">✕</button>`})).join('');
 }
 function removeFromList(lid,tid){const l=listById(lid);l.items=l.items.filter(x=>x!==tid);save();render()}
 function renameList(lid){
@@ -588,21 +936,23 @@ function createList(addId){
   db.lists.push(l);save();closeSheet();render();toast(addId?'Lista létrehozva, szám hozzáadva':'Lista létrehozva');
 }
 
+function libFilter(){
+  const q=norm(libQ);
+  return Object.values(db.tracks).filter(t=>t.src!=='radio'&&(libF==='all'||t.src===libF)&&(!q||norm(t.title+' '+t.artist+' '+gen(t)).includes(q))).sort((a,b)=>(b.added||0)-(a.added||0));
+}
 function renderLib(){
   const all=Object.values(db.tracks).filter(t=>t.src!=='radio');
-  const q=norm(libQ);
-  let list=all.filter(t=>(libF==='all'||t.src===libF)&&(!q||norm(t.title+' '+t.artist+' '+t.genre).includes(q)));
-  list.sort((a,b)=>(b.added||0)-(a.added||0));
   const chip=(id,n)=>`<button class="chip ${libF===id?'on':''}" onclick="libF='${id}';render()">${n}</button>`;
   return `<div class="grid" style="margin-top:4px">
       <button class="btn sec" onclick="A.pickFolder()">📁 Mappa</button><button class="btn sec" onclick="A.pickFiles()">🎵 Fájlok</button>
       <button class="btn sec" onclick="urlSheet()">☁️ Felhős link</button><button class="btn sec" onclick="go('yt')">▶️ YouTube</button></div>
+    <button class="btn sec sm" style="margin-top:8px;width:100%" onclick="openDupes()">🧹 Ismétlődések keresése</button>
     <div style="margin:14px 0 8px"><input id="libq" placeholder="Keresés: cím, előadó, műfaj…" value="${esc(libQ)}" oninput="libQ=this.value;$('#libList').innerHTML=libListHtml()"></div>
     <div class="chips">${chip('all','Mind ('+all.length+')')}${chip('yt','YouTube')}${chip('local','Helyi')}${chip('url','Felhő')}</div>
-    <div id="libList">${libListHtml(list)}</div>`;
+    <div id="libList">${libListHtml()}</div>`;
 }
-function libListHtml(list){
-  if(!list){const q=norm(libQ);list=Object.values(db.tracks).filter(t=>t.src!=='radio'&&(libF==='all'||t.src===libF)&&(!q||norm(t.title+' '+t.artist+' '+t.genre).includes(q))).sort((a,b)=>(b.added||0)-(a.added||0))}
+function libListHtml(){
+  const list=libFilter();
   if(!list.length)return `<div class="empty">${libQ?'Nincs találat.':'Még üres a könyvtár.<br>Adj hozzá mappát, fájlokat, felhős linket vagy YouTube-videót.'}</div>`;
   return list.slice(0,300).map(t=>trackRow(t)).join('')+(list.length>300?`<div class="muted" style="text-align:center">…és még ${list.length-300}. Szűkíts kereséssel.</div>`:'');
 }
@@ -628,7 +978,7 @@ function trackMenu(id){
     <button class="mi" onclick="closeSheet();playSmart('${id}');go('most')">▶  Lejátszás most</button>
     <button class="mi" onclick="closeSheet();playNextUp('${id}')">⏭  Következőnek</button>
     <button class="mi" onclick="addToListSheet('${id}')">＋  Listához…</button>
-    ${t.src!=='radio'?`<button class="mi" onclick="editTrack('${id}')">✏️  Szerkesztés (cím, előadó, műfaj)</button>`:''}
+    ${t.src!=='radio'?`<button class="mi" onclick="editTrack('${id}')">✏️  Szerkesztés (cím, előadó, műfaj, hangerő)</button>`:''}
     <button class="mi" id="delT" onclick="delTrack('${id}')">🗑️  Törlés a könyvtárból</button>`);
 }
 function delTrack(id){
@@ -638,16 +988,20 @@ function delTrack(id){
   save();closeSheet();render();toast('Törölve');
 }
 function editTrack(id){
-  const t=db.tracks[id];
+  const t=db.tracks[id],g=Math.round((t.gain||1)*100);
   openSheet(`<div class="hd">Szerkesztés</div>
     <label>Cím</label><input id="et" value="${esc(t.title)}">
     <label>Előadó</label><input id="ea" value="${esc(t.artist)}">
-    <label>Műfaj</label><input id="eg" value="${esc(t.genre)}" placeholder="pl. pop, rock, jazz">
+    <label>Műfaj</label><input id="eg" value="${esc(t.genre)}" placeholder="${esc(t.genreAuto||'pl. pop, rock, jazz')}">
+    <label>Hangerő ennél a számnál: <b id="egv">${g}%</b></label>
+    <input type="range" class="set" id="egain" min="50" max="125" step="5" value="${g}" oninput="$('#egv').textContent=this.value+'%'">
     <div class="flex" style="margin-top:14px"><button class="btn f1" onclick="saveEdit('${id}')">Mentés</button></div>`);
 }
 function saveEdit(id){
   const t=db.tracks[id];t.title=$('#et').value.trim()||t.title;t.artist=$('#ea').value.trim();t.genre=$('#eg').value.trim();
-  save();closeSheet();render();if(P.cur===id)sess();
+  t.gain=(+$('#egain').value||100)/100;
+  delete LYR[id];
+  save();closeSheet();render();if(P.cur===id){sess();applyVol();ensureArtist(t)}
 }
 function addToListSheet(id,fromShare){
   const t=db.tracks[id];
@@ -721,26 +1075,85 @@ function rFav(i){const t=stTrack(radioRes[i]);favToggle(t.id)}
 function favToggle(id){const t=db.tracks[id];t.fav=!t.fav;save();toast(t.fav?'Kedvencekhez adva':'Eltávolítva a kedvencekből');render()}
 
 /* ---------------- Lap (sheet) ---------------- */
-function openSheet(html){$('#sheet').innerHTML=html;$('#sheet').classList.add('on');$('#bd').classList.add('on')}
-function closeSheet(){$('#sheet').classList.remove('on');$('#bd').classList.remove('on')}
+function openSheet(html){$('#sheet').innerHTML=html;$('#sheet').classList.add('on');$('#bd').classList.add('on');$('#sheet').scrollTop=0}
+function closeSheet(){$('#sheet').classList.remove('on');$('#bd').classList.remove('on');lyrOpen=false}
 
+/* ---------------- Statisztika ---------------- */
+function openStats(){
+  const now=Date.now(),d=new Date();
+  const mStart=new Date(d.getFullYear(),d.getMonth(),1).getTime();
+  const tot=db.log.reduce((s,x)=>s+x.s,0);
+  const month=db.log.filter(x=>x.ts>=mStart).reduce((s,x)=>s+x.s,0);
+  const last30=db.log.filter(x=>x.ts>=now-30*D);
+  const cnt={},art={};
+  last30.forEach(x=>{const t=db.tracks[x.id];if(!t)return;cnt[x.id]=(cnt[x.id]||0)+1;if(t.artist&&t.src!=='radio')art[t.artist]=(art[t.artist]||0)+x.s});
+  let topT=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  if(!topT.length)topT=Object.values(db.tracks).filter(t=>t.plays).sort((a,b)=>b.plays-a.plays).slice(0,10).map(t=>[t.id,t.plays]);
+  const topA=Object.entries(art).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const months=[];
+  for(let i=5;i>=0;i--){
+    const s=new Date(d.getFullYear(),d.getMonth()-i,1).getTime(),e=new Date(d.getFullYear(),d.getMonth()-i+1,1).getTime();
+    months.push({n:new Date(s).toLocaleString('hu-HU',{month:'short'}),v:db.log.filter(x=>x.ts>=s&&x.ts<e).reduce((a,x)=>a+x.s,0)});
+  }
+  const mx=Math.max(1,...months.map(m=>m.v));
+  const lib=Object.values(db.tracks).filter(t=>t.src!=='radio').length;
+  openSheet(`<div class="hd">📊 Statisztika</div>
+    <div class="stat"><div><b>${hm(month)}</b><span>ebben a hónapban</span></div><div><b>${hm(tot)}</b><span>összesen</span></div><div><b>${lib}</b><span>szám a könyvtárban</span></div></div>
+    <h3>Havi hallgatás</h3><div class="bars">${months.map(m=>`<div><i style="height:${Math.round(m.v/mx*90)}%"></i>${esc(m.n)}</div>`).join('')}</div>
+    <h3>Top számok (30 nap)</h3>${topT.map(([id,c],i)=>{const t=db.tracks[id];return t?`<div class="rk" onclick="closeSheet();playSmart('${id}');go('most')"><em>${i+1}.</em><div class="tt"><div class="t1">${esc(t.title)}</div><div class="t2">${esc(t.artist||'')}</div></div><span class="muted">${c}×</span></div>`:''}).join('')||'<div class="muted">Még nincs adat.</div>'}
+    <h3>Top előadók (30 nap)</h3>${topA.map(([a,s],i)=>`<div class="rk"><em>${i+1}.</em><div class="tt t1">${esc(a)}</div><span class="muted">${hm(s)}</span></div>`).join('')||'<div class="muted">Még nincs adat.</div>'}
+    <div class="muted" style="margin-top:12px">Ebben a hónapban ${db.log.filter(x=>x.ts>=mStart).length} lejátszás, összesen ${Object.values(db.tracks).reduce((a,t)=>a+(t.plays||0),0)}.</div>`);
+}
+
+/* ---------------- Beállítások ---------------- */
+function sw(label,key){return `<div class="sw"><span>${label}</span><input type="checkbox" ${db.set[key]?'checked':''} onchange="setSet('${key}',this.checked)"></div>`}
 function openSettings(){
-  const ok=A.batteryOk();
+  const ok=A.batteryOk(),al=db.set.alarm||SET_DEF.alarm;
+  const lists=db.lists.concat(AUTO.map(a=>listById(a[0])));
+  const opt=(sel,ex)=>lists.filter(l=>!ex||l.kind!=='auto').map(l=>`<option value="${l.id}" ${l.id===sel?'selected':''}>${l.emo} ${esc(l.name)}</option>`).join('');
   openSheet(`<div class="hd">Beállítások</div>
-    <label>YouTube Data API-kulcs (kereséshez és YouTube-os ajánláshoz)</label>
-    <input id="yk" value="${esc(db.set.ytKey||'')}" placeholder="AIza…">
-    <div class="muted" style="margin:6px 2px">console.cloud.google.com → új projekt → „YouTube Data API v3” engedélyezése → Hitelesítő adatok → API-kulcs. Korlátozásnak <b>ne</b> „Android-alkalmazást” válassz (a kérés a beépített böngészőből megy); elég az API-korlátozás a YouTube Data API v3-ra.</div>
-    <button class="btn" style="width:100%;margin-top:6px" onclick="db.set.ytKey=$('#yk').value.trim();save();closeSheet();toast('Mentve');render()">Kulcs mentése</button>
-    <h3>YouTube Premium</h3>
-    <div class="muted">Ha bejelentkezel, a Premiumod miatt nem lesznek reklámok. Ha a Google letiltja a beépített böngészőben a belépést, a lejátszás akkor is megy, csak reklámokkal.</div>
-    <button class="btn sec" style="width:100%;margin-top:8px" onclick="closeSheet();P.browsing=true;lastYtMode='browse';A.ytLogin()">🔑 Bejelentkezés a YouTube-ba</button>
+    <h3>YouTube</h3>
+    <label>YouTube Data API-kulcs (kereséshez és ajánláshoz)</label>
+    <input value="${esc(db.set.ytKey||'')}" placeholder="AIza…" onchange="setSet('ytKey',this.value.trim())">
+    <div class="muted" style="margin:6px 2px">console.cloud.google.com → „YouTube Data API v3” engedélyezése → Hitelesítő adatok → API-kulcs. Korlátozásnak <b>ne</b> „Android-alkalmazást” válassz.</div>
+    <button class="btn sec" style="width:100%;margin-top:6px" onclick="closeSheet();P.browsing=true;lastYtMode='browse';A.ytLogin()">🔑 Bejelentkezés (Premium: reklám nélkül)</button>
+    <h3>Okos ajánlás</h3>
+    <label>Last.fm API-kulcs (műfaj és hasonló előadók)</label>
+    <input value="${esc(db.set.lfKey||'')}" placeholder="last.fm/api/account/create – ingyenes" onchange="setSet('lfKey',this.value.trim())">
+    <label>Város az időjáráshoz (hangulat-javaslat)</label>
+    <input value="${esc(db.set.city||'')}" onchange="setSet('city',this.value.trim()||'Budapest')">
+    <h3>Lejátszás</h3>
+    <label>Átúsztatás mp3-ak között: <b id="cfv">${db.set.cf?db.set.cf+' mp':'ki'}</b></label>
+    <input type="range" class="set" min="0" max="10" step="1" value="${db.set.cf||0}" oninput="$('#cfv').textContent=this.value>0?this.value+' mp':'ki'" onchange="setSet('cf',+this.value)">
+    ${sw('Hangerő-kiegyenlítés','norm')}
+    ${sw('Folytatás fülhallgató / Bluetooth csatlakozáskor','btResume')}
+    ${sw('Rázásra következő szám','shake')}
+    <label>❤️ gomb ebbe a listába tesz</label>
+    <select onchange="setSet('quickList',this.value);render()">${opt(db.set.quickList,true)}</select>
+    <h3>Ébresztő</h3>
+    <div class="sw"><span>Ébresztő bekapcsolva</span><input type="checkbox" id="alOn" ${al.on?'checked':''} onchange="saveAlarm()"></div>
+    <div class="flex" style="margin-top:10px"><input type="time" id="alT" value="${String(al.h).padStart(2,'0')}:${String(al.m).padStart(2,'0')}" onchange="saveAlarm()" class="f1">
+      <select id="alL" class="f1" onchange="saveAlarm()">${opt(al.list)}</select></div>
+    <div class="sw"><span>Csak hétköznap</span><input type="checkbox" id="alWd" ${al.wd?'checked':''} onchange="saveAlarm()"></div>
+    <div class="muted" style="margin-top:6px">Egy perc alatt halkan felerősödve indul.</div>
     <h3>Háttérfutás (Samsung)</h3>
     <div class="muted">${ok?'✅ Korlátlan háttérfutás engedélyezve.':'⚠️ Még nincs engedélyezve.'} Ezen felül: Beállítások → Akkumulátor → Háttérhasználati korlátok → <b>Soha nem alvó alkalmazások</b> → MillMusic.</div>
     <div class="flex" style="margin-top:8px"><button class="btn sec f1" onclick="A.requestBattery()">Engedélyezés</button><button class="btn sec f1" onclick="A.openAppSettings()">App beállítások</button></div>
-    <h3>Biztonsági mentés</h3>
-    <div class="muted">A listák és a könyvtár a telefonon tárolódnak. A Firebase-mentés a 2. szakaszban jön, addig kézzel:</div>
-    <div class="flex" style="margin-top:8px"><button class="btn sec f1" onclick="exportDb()">📋 Másolás</button><button class="btn sec f1" onclick="importSheet()">📥 Betöltés</button></div>
-    <div class="muted" style="margin-top:16px;text-align:center">MillMusic ${esc(A.version()||'')} · Android Auto</div>`);
+    <h3>Firebase mentés</h3>
+    <label>Realtime Database címe</label>
+    <input value="${esc(db.set.fbUrl||'')}" placeholder="https://millmusic-xxxx-default-rtdb.europe-west1.firebasedatabase.app" onchange="setSet('fbUrl',this.value.trim())">
+    <label>Adatbázis titkos kulcs (ha a szabályok megkövetelik)</label>
+    <input value="${esc(db.set.fbSecret||'')}" type="password" onchange="setSet('fbSecret',this.value.trim())">
+    <div class="muted" id="lb" style="margin:6px 2px">${lastBackupText()} · naponta automatikusan ment.</div>
+    <div class="flex" style="margin-top:6px"><button class="btn sec f1" onclick="backupNow()">☁️ Mentés most</button><button class="btn sec f1" onclick="restoreNow(this)">📥 Visszaállítás</button></div>
+    <div class="flex" style="margin-top:8px"><button class="btn sec f1 sm" onclick="exportDb()">📋 Másolás vágólapra</button><button class="btn sec f1 sm" onclick="importSheet()">📥 Betöltés szövegből</button></div>
+    <div class="muted" style="margin-top:16px;text-align:center">MillMusic ${esc(A.version()||'')}</div>`);
+}
+function saveAlarm(){
+  const [h,m]=($('#alT').value||'07:00').split(':').map(Number);
+  const al=db.set.alarm={on:$('#alOn').checked,h:h||0,m:m||0,wd:$('#alWd').checked,list:$('#alL').value};
+  save();A.setAlarm(al.on,al.h,al.m,al.wd,al.list);
+  toast(al.on?'⏰ Ébresztő: '+String(al.h).padStart(2,'0')+':'+String(al.m).padStart(2,'0')+(al.wd?' (hétköznap)':''):'Ébresztő kikapcsolva');
 }
 function exportDb(){
   const s=JSON.stringify(db);
@@ -760,6 +1173,11 @@ load();
 if(db.set.last&&db.tracks[db.set.last]){P.cur=db.set.last;P.kind=db.tracks[P.cur].src==='yt'?'yt':'audio';P.queue=[P.cur]}
 render();
 syncLib();
+A.setPref('shake',db.set.shake?'1':'0');
+if(db.set.alarm&&db.set.alarm.on){const al=db.set.alarm;A.setAlarm(true,al.h,al.m,al.wd,al.list)}
+loadWeather();setInterval(loadWeather,30*60000);
+setTimeout(autoBackup,15000);setInterval(autoBackup,60*60000);
+setInterval(syncLibSoon,15*60000);
 </script>
 </body>
 </html>

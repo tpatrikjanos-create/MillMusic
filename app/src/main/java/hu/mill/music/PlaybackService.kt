@@ -10,6 +10,10 @@ import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.drawable.Icon
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.media.MediaDescription
 import android.media.MediaMetadata
 import android.media.browse.MediaBrowser
@@ -26,6 +30,7 @@ import android.service.media.MediaBrowserService
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.concurrent.thread
+import kotlin.math.sqrt
 
 /**
  * Előtérszolgáltatás + Android Auto menü (MediaBrowserService).
@@ -97,6 +102,9 @@ class PlaybackService : MediaBrowserService() {
             override fun onSeekTo(pos: Long) = Bus.command("seek", pos)
             override fun onPlayFromMediaId(mediaId: String?, extras: Bundle?) = Bus.command("playId", 0, mediaId ?: "")
             override fun onPlayFromSearch(query: String?, extras: Bundle?) = Bus.command("search", 0, query ?: "")
+            override fun onCustomAction(action: String, extras: Bundle?) {
+                if (action == "fav") Bus.command("quickAdd")
+            }
         })
         session.setSessionActivity(openIntent())
         session.isActive = true
@@ -119,6 +127,23 @@ class PlaybackService : MediaBrowserService() {
             "toggle" -> Bus.command(if (state.playing) "pause" else "play")
             "next" -> Bus.command("next")
             "prev" -> Bus.command("prev")
+            "fav" -> Bus.command("quickAdd")
+            "alarm" -> {
+                val list = intent.getStringExtra("list") ?: ""
+                if (Bus.activity != null) {
+                    Bus.command("alarm", 0, list)
+                } else {
+                    Bus.pending = Triple("alarm", 0L, list)
+                    alarmNotification()
+                    try {
+                        startActivity(
+                            Intent(this, MainActivity::class.java)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("from_alarm", true)
+                        )
+                    } catch (_: Exception) {
+                    }
+                }
+            }
             "close" -> {
                 Bus.command("pause")
                 stopForeground(STOP_FOREGROUND_REMOVE)
@@ -142,6 +167,8 @@ class PlaybackService : MediaBrowserService() {
         isFg = true
     }
 
+    fun isPlaying() = state.playing
+
     fun setState(st: PState) {
         state = st
         // Ha az Android Auto indította a szolgáltatást (csak kötve van), lejátszáskor előtérbe kell lépni
@@ -152,6 +179,11 @@ class PlaybackService : MediaBrowserService() {
             }
         }
         if (st.art != artKey) loadArt(st.art)
+        updateShake(st.playing)
+        MusicWidget.title = st.title
+        MusicWidget.artist = st.artist
+        MusicWidget.playing = st.playing
+        MusicWidget.push(this)
 
         val md = MediaMetadata.Builder()
             .putString(MediaMetadata.METADATA_KEY_TITLE, st.title)
@@ -184,6 +216,7 @@ class PlaybackService : MediaBrowserService() {
                         PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_STOP or
                         PlaybackState.ACTION_PLAY_FROM_MEDIA_ID or PlaybackState.ACTION_PLAY_FROM_SEARCH
                 )
+                .addCustomAction(PlaybackState.CustomAction.Builder("fav", "Kedvencekhez", R.drawable.ic_heart).build())
                 .setState(
                     if (state.playing) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED,
                     state.pos, if (state.playing) 1f else 0f
@@ -215,6 +248,7 @@ class PlaybackService : MediaBrowserService() {
         artKey = key
         artUri = ArtProvider.uriFor(key)
         artBmp = null
+        MusicWidget.art = null
         if (key.isBlank()) return
         val ctx = applicationContext
         thread {
@@ -231,6 +265,12 @@ class PlaybackService : MediaBrowserService() {
             main.post {
                 if (artKey == key && b != null) {
                     artBmp = b
+                    MusicWidget.art = try {
+                        val m = maxOf(b.width, b.height)
+                        if (m > 160) Bitmap.createScaledBitmap(b, b.width * 160 / m, b.height * 160 / m, true) else b
+                    } catch (_: Exception) {
+                        null
+                    }
                     setState(state)
                 }
             }
@@ -266,10 +306,68 @@ class PlaybackService : MediaBrowserService() {
                 else action(R.drawable.ic_play, "Lejátszás", "toggle", 2)
             )
             .addAction(action(R.drawable.ic_next, "Következő", "next", 3))
+            .addAction(action(R.drawable.ic_heart, "Kedvenc", "fav", 5))
             .addAction(action(R.drawable.ic_close, "Bezár", "close", 4))
             .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(0, 1, 2))
         artBmp?.let { b.setLargeIcon(it) }
         return b.build()
+    }
+
+    // ---------------- Rázásra következő ----------------
+
+    private var shakeOn = false
+    private var lastShake = 0L
+    private val shakeL = object : SensorEventListener {
+        override fun onSensorChanged(e: SensorEvent?) {
+            val v = e?.values ?: return
+            val g = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) / SensorManager.GRAVITY_EARTH
+            if (g > 2.7f) {
+                val now = System.currentTimeMillis()
+                if (now - lastShake > 1500) {
+                    lastShake = now
+                    Bus.command("next")
+                }
+            }
+        }
+
+        override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+    }
+
+    fun updateShake(playing: Boolean) {
+        val sm = getSystemService(SENSOR_SERVICE) as? SensorManager ?: return
+        val want = playing && Alarms.prefs(this).getString("shake", "0") == "1"
+        if (want && !shakeOn) {
+            sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
+                sm.registerListener(shakeL, it, SensorManager.SENSOR_DELAY_UI)
+                shakeOn = true
+            }
+        } else if (!want && shakeOn) {
+            sm.unregisterListener(shakeL)
+            shakeOn = false
+        }
+    }
+
+    // ---------------- Ébresztő értesítés (ha az app nem futott) ----------------
+
+    private fun alarmNotification() {
+        val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        nm.createNotificationChannel(NotificationChannel("mm_alarm", "Ébresztő", NotificationManager.IMPORTANCE_HIGH))
+        val pi = PendingIntent.getActivity(
+            this, 79,
+            Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("from_alarm", true),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        nm.notify(
+            43, Notification.Builder(this, "mm_alarm")
+                .setSmallIcon(R.drawable.ic_note)
+                .setContentTitle("⏰ Ébresztő")
+                .setContentText("Koppints, és indul a zene")
+                .setCategory(Notification.CATEGORY_ALARM)
+                .setFullScreenIntent(pi, true)
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .build()
+        )
     }
 
     // ---------------- Android Auto menü ----------------
@@ -374,6 +472,7 @@ class PlaybackService : MediaBrowserService() {
 
     override fun onDestroy() {
         inst = null
+        updateShake(false)
         try { if (wake.isHeld) wake.release() } catch (_: Exception) {}
         try { if (wifi.isHeld) wifi.release() } catch (_: Exception) {}
         session.release()
